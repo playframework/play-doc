@@ -465,7 +465,7 @@ private class Memoize[-T, +R](f: T => R) extends (T => R) {
       vals(x)
     } else {
       val y = f(x)
-      vals + ((x, y))
+      vals.clone() += ((x, y))
       y
     }
   }
